@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.mobileagents.ondeviceslm.OnDeviceSLMAgentTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-01T18:45:07.286Z" hostname="Farooqs-MS-MacBook-Pro.local" time="0.046">
+  <properties/>
+  <testcase name="detectsDuplicateToolCallLoops()" classname="dev.mobileagents.ondeviceslm.OnDeviceSLMAgentTest" time="0.028"/>
+  <testcase name="advancedSLMSubsystemsRepairCompactAndRecall()" classname="dev.mobileagents.ondeviceslm.OnDeviceSLMAgentTest" time="0.011"/>
+  <testcase name="thermalAndMemoryGuardEnforcesBudgets()" classname="dev.mobileagents.ondeviceslm.OnDeviceSLMAgentTest" time="0.0"/>
+  <testcase name="executesCalendarToolViaReActLoopAndSynthesizesAnswer()" classname="dev.mobileagents.ondeviceslm.OnDeviceSLMAgentTest" time="0.002"/>
+  <testcase name="selfCorrectsSchemaValidationFailure()" classname="dev.mobileagents.ondeviceslm.OnDeviceSLMAgentTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

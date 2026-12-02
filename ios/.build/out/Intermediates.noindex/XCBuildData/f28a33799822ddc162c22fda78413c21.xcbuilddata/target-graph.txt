@@ -1,0 +1,11 @@
+Target dependency graph (4 targets)
+Target 'AllIncludingTests' in project 'Aggregate'
+➜ Explicit dependency on target 'OnDeviceSLMAgentTests-product' in project 'OnDeviceSLMAgent'
+➜ Dependency on target 'OnDeviceSLMAgentTests-product' in project 'OnDeviceSLMAgent' via transitive dependency through 'OnDeviceSLMAgentTests-test-runner'
+➜ Explicit dependency on target 'OnDeviceSLMAgent-product' in project 'OnDeviceSLMAgent'
+➜ Explicit dependency on target 'OnDeviceSLMAgent' in project 'OnDeviceSLMAgent'
+Target 'OnDeviceSLMAgent-product' in project 'OnDeviceSLMAgent'
+➜ Explicit dependency on target 'OnDeviceSLMAgent' in project 'OnDeviceSLMAgent'
+Target 'OnDeviceSLMAgentTests-product' in project 'OnDeviceSLMAgent'
+➜ Explicit dependency on target 'OnDeviceSLMAgent' in project 'OnDeviceSLMAgent'
+Target 'OnDeviceSLMAgent' in project 'OnDeviceSLMAgent' (no dependencies)
