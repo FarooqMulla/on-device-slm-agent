@@ -1,7 +1,13 @@
 # On-Device SLM Agent (`on-device-slm-agent`)
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Swift 6](https://img.shields.io/badge/Swift-6-orange.svg) ![Kotlin 2.0](https://img.shields.io/badge/Kotlin-2.0-purple.svg) ![Platforms](https://img.shields.io/badge/platforms-iOS%20%7C%20Android-lightgrey.svg)
+
 > **100% On-Device Mobile AI Agent Runtime for iOS (Swift 6) & Android (Kotlin):**  
-> A production-grade, cross-platform reference implementation for **On-Device AI Agents** powered by Small Language Models (SLMs) and typed local OS tool registries (`AppIntents` / `EventKit` on iOS, `AppFunctions` / `CalendarContract` on Android) with zero network egress, grammar-constrained streaming JSON repair, KV-cache context compaction, and dynamic thermal/RAM inference budgeting.
+> A cross-platform reference implementation for **On-Device AI Agents** powered by Small Language Models (SLMs) and typed local OS tool registries (`AppIntents` / `EventKit` on iOS, `AppFunctions` / `CalendarContract` on Android) with zero network egress, grammar-constrained streaming JSON repair, KV-cache context compaction, and dynamic thermal/RAM inference budgeting.
+
+> **Status: reference implementation (v0.1.0).** The core logic is plain Swift (Foundation) and plain Kotlin (JVM) with unit tests. Platform integrations such as the small language model runtimes, AppIntents / EventKit and AppFunctions / CalendarContract are modeled as types and simulated in the tests; your app connects them to the real system APIs.
+>
+> **Free and open source:** released under the [MIT License](LICENSE), so you can use it in personal and commercial apps.
 
 ---
 
@@ -130,6 +136,8 @@ sequenceDiagram
 ```text
 on-device-slm-agent/
 ├── README.md
+├── Package.swift                                    # Swift Package Manager manifest (sources live in ios/)
+├── .gitignore
 ├── validate.sh                                   # Runs both iOS & Android test suites
 ├── ios/
 │   ├── Package.swift                             # Swift 6.0 Package (iOS 17+ / macOS 14+)
@@ -160,6 +168,39 @@ on-device-slm-agent/
 | **Tool Registry** | `actor LocalToolRegistry` (Swift Concurrency safe) | `LocalToolRegistry` with `LocalToolDefinition` |
 | **Schema Self-Correction** | Feeds `VALIDATION_ERROR[tool]` into trajectory | Feeds `VALIDATION_ERROR[tool]` into trajectory |
 | **Loop Detection** | Normalized call signature set + `maxIterations` | Normalized call signature set + `maxIterations` |
+
+---
+
+## Installation
+
+### iOS (Swift Package Manager)
+
+In Xcode, choose **File > Add Package Dependencies** and enter `https://github.com/FarooqMulla/on-device-slm-agent.git`, or add it to `Package.swift`:
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/FarooqMulla/on-device-slm-agent.git", branch: "main")
+],
+targets: [
+    .target(name: "YourApp", dependencies: [
+        .product(name: "OnDeviceSLMAgent", package: "on-device-slm-agent")
+    ])
+]
+```
+
+### Android (Gradle)
+
+The Kotlin module is a plain JVM library, so any Android or Kotlin project can use it. Until it is published to a Maven repository, clone this repo next to your project and include it as a composite build:
+
+```kotlin
+// settings.gradle.kts
+includeBuild("../on-device-slm-agent/android")
+
+// app/build.gradle.kts
+dependencies {
+    implementation("dev.mobileagents:on-device-slm-agent:0.1.0")
+}
+```
 
 ---
 
@@ -235,4 +276,8 @@ Or validate each platform individually:
 
 ## License
 
-MIT
+This project is free and open source under the [MIT License](LICENSE). You may use, copy, modify, merge, publish, distribute, sublicense and sell copies of the software, including in commercial apps, as long as the copyright notice and license text are kept. The software is provided "as is", without warranty of any kind.
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `./validate.sh` before opening a pull request so both the Swift and Kotlin test suites pass.
